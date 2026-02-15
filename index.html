@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+input {
+  padding: 8px;
+  width: 70%;
+}
+
+button {
+  padding: 8px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.weather {
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Weather App</h2>
+  <input type="text" id="city" placeholder="Enter city">
+  <button onclick="getWeather()">Search</button>
+
+  <div class="weather" id="weatherResult"></div>
+</div>
+
+<script>
+async function getWeather() {
+  const city = document.getElementById("city").value;
+const apiKey = "a8049b32369a8119b65034681aeed2b1";
+   const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (data.cod === 200) {
+    document.getElementById("weatherResult").innerHTML = `
+      <h3>${data.name}</h3>
+      <p>Temperature: ${data.main.temp} °C</p>
+      <p>Weather: ${data.weather[0].description}</p>
+      <p>Humidity: ${data.main.humidity}%</p>
+    `;
+  } else {
+    document.getElementById("weatherResult").innerHTML = "City not found!";
+  }
+}
+</script>
+
+</body>
+</html>
